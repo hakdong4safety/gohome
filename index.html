@@ -218,7 +218,7 @@
   .cut-choice-wide{margin-top:10px;display:flex;align-items:center;gap:16px;text-align:left;padding:18px 20px;}
   .cut-choice-wide .cc-num{flex:none;}
   .cut-choice-wide .cc-label{margin-top:0;}
-  .start-item-list{display:block;max-height:54vh;overflow-y:auto;background:var(--g50);}
+  .start-item-list{display:block;background:var(--g50);}
   .start-item-list .cat-card,.start-item-list .start-add-custom{background:transparent;}
   .start-item-list .cat-card{padding-left:16px;padding-right:16px;}
 
@@ -254,6 +254,8 @@
   /* ---------- 시트(모달) ---------- */
   .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-end;justify-content:center;z-index:300;padding:0;}
   .modal-overlay.show{display:flex;}
+  .modal-overlay,.modal-box{overscroll-behavior:contain;}
+  .modal-box{-webkit-overflow-scrolling:touch;}
   .modal-box{position:relative;background:#fff;border-radius:24px 24px 0 0;padding:30px 20px calc(20px + var(--sab));max-width:560px;width:100%;max-height:92vh;overflow:auto;}
   .modal-box::before{content:"";position:absolute;top:10px;left:50%;width:40px;height:4px;margin-left:-20px;border-radius:2px;background:var(--g300);}
   @media (min-width:600px){
@@ -421,6 +423,9 @@
   .hero-today{margin-left:auto;background:none;border:none;color:var(--brand-text);font-size:15px;font-weight:600;padding:6px 2px;}
   .hero-month{width:34px;height:34px;border-radius:10px;border:none;background:none;color:var(--g600);display:flex;align-items:center;justify-content:center;padding:0;}
   .hero-month:active{background:var(--g200);}
+  .hero-step{width:32px;height:32px;margin:0 -2px;color:var(--g500);}
+  .hero-step + .hero-date{padding-left:2px;}
+  .hero-date + .hero-step{margin-left:-4px;}
   .hero-input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none;border:0;padding:0;min-height:0;}
   .hero-input.show{position:static;width:auto;height:auto;opacity:1;pointer-events:auto;min-height:40px;padding:6px 12px;margin-left:8px;border-radius:10px;background:#fff;font-size:15px;}
   .hero-title{font-size:26px;font-weight:700;line-height:1.38;letter-spacing:-.03em;color:var(--g900);margin:10px 0 16px;}
@@ -536,7 +541,7 @@
     <div class="narrow-wrap">
       <div class="hero">
         <div class="hero-top">
-          <button type="button" class="hero-date" id="registerDateBtn"><span id="registerDateHero"></span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button>
+          <button type="button" class="hero-month hero-step" id="registerPrevDay" aria-label="하루 전"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button><button type="button" class="hero-date" id="registerDateBtn"><span id="registerDateHero"></span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button><button type="button" class="hero-month hero-step" id="registerNextDay" aria-label="하루 뒤"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
           <button type="button" class="hero-today" id="registerTodayBtn">오늘로</button>
           <input type="date" id="registerDate" class="hero-input" aria-label="작업일자 선택">
         </div>
@@ -570,7 +575,7 @@
     <div class="narrow-wrap">
       <div class="hero">
         <div class="hero-top">
-          <button type="button" class="hero-date" id="ncDateBtn"><span id="ncDateHero"></span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button>
+          <button type="button" class="hero-month hero-step" id="ncPrevDay" aria-label="하루 전"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button><button type="button" class="hero-date" id="ncDateBtn"><span id="ncDateHero"></span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button><button type="button" class="hero-month hero-step" id="ncNextDay" aria-label="하루 뒤"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
           <button type="button" class="hero-today" id="ncTodayBtn">오늘로</button>
           <input type="date" id="ncDate" class="hero-input" aria-label="부적합 사항 날짜 선택">
         </div>
@@ -620,7 +625,7 @@
     <div class="narrow-wrap-sm">
       <div class="hero">
         <div class="hero-top">
-          <button type="button" class="hero-date" id="exportDateBtn"><span id="exportDateHero"></span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button>
+          <button type="button" class="hero-month hero-step" id="exportPrevDay" aria-label="하루 전"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button><button type="button" class="hero-date" id="exportDateBtn"><span id="exportDateHero"></span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button><button type="button" class="hero-month hero-step" id="exportNextDay" aria-label="하루 뒤"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
           <button type="button" class="hero-today" id="exportTodayBtn">오늘로</button>
           <input type="date" id="exportDate" class="hero-input" aria-label="인쇄할 날짜 선택">
         </div>
@@ -1494,12 +1499,18 @@ async function ptBuildPptx(JSZip, tplBuf, d){
     renderPhraseList();
   });
 
+  const tabScroll = {};
   document.querySelectorAll('.tab-btn').forEach(btn=>{
     btn.addEventListener('click', ()=>{
+      const prev = document.querySelector('.tab-btn.active');
+      const same = prev === btn;
+      if(prev) tabScroll[prev.dataset.tab] = window.scrollY;
       document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
       document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
       btn.classList.add('active');
       document.getElementById('panel-'+btn.dataset.tab).classList.add('active');
+      // 같은 탭을 다시 누르면 맨 위로, 다른 탭이면 그 탭에서 보던 위치로
+      window.scrollTo(0, same ? 0 : (tabScroll[btn.dataset.tab] || 0));
       if(btn.dataset.tab === 'export') refreshExportDay();
       if(btn.dataset.tab === 'nc'){ ncDate = todayStr(); ncDateInput.value = ncDate; refreshNC(); }
       if(btn.dataset.tab === 'pt') refreshPT();
@@ -1510,6 +1521,25 @@ async function ptBuildPptx(JSZip, tplBuf, d){
       }
     });
   });
+
+  // 시트가 열리면 뒤 화면을 고정하고, 닫히면 원래 위치로 돌려놓는다
+  (function(){
+    let locked = false, y = 0;
+    const b = document.body;
+    const sync = ()=>{
+      const open = !!document.querySelector('.modal-overlay.show');
+      if(open && !locked){
+        y = window.scrollY; locked = true;
+        b.style.position = 'fixed'; b.style.top = `-${y}px`; b.style.left = '0'; b.style.right = '0'; b.style.width = '100%';
+      } else if(!open && locked){
+        locked = false;
+        b.style.position = ''; b.style.top = ''; b.style.left = ''; b.style.right = ''; b.style.width = '';
+        window.scrollTo(0, y);
+      }
+    };
+    const mo = new MutationObserver(sync);
+    document.querySelectorAll('.modal-overlay').forEach(el=>mo.observe(el, { attributes:true, attributeFilter:['class'] }));
+  })();
 
   // ---------- 순회점검 탭 (수시 위험성평가 일정 → 업체별 PPT) ----------
   let ptMonth = todayStr().slice(0,7);     // 'YYYY-MM'
@@ -2018,6 +2048,18 @@ async function ptBuildPptx(JSZip, tplBuf, d){
   ['register','nc','export'].forEach(k=>{
     const b = document.getElementById(k + 'DateBtn'), inp = document.getElementById(k + 'Date');
     if(b && inp){ b.addEventListener('click', ()=>openDatePicker(inp)); inp.addEventListener('change', ()=>inp.classList.remove('show')); }
+    // 화살표: 하루씩 앞뒤로 (날짜칸 값을 바꾸고 기존 change 처리에 맡긴다)
+    const shift = (n)=>{
+      if(!inp) return;
+      const base = inp.value || todayStr();
+      const [y,m,d] = base.split('-').map(Number);
+      const t = new Date(y, m-1, d + n);
+      inp.value = t.getFullYear() + '-' + String(t.getMonth()+1).padStart(2,'0') + '-' + String(t.getDate()).padStart(2,'0');
+      inp.dispatchEvent(new Event('change'));
+    };
+    const pv = document.getElementById(k + 'PrevDay'), nx = document.getElementById(k + 'NextDay');
+    if(pv) pv.addEventListener('click', ()=>shift(-1));
+    if(nx) nx.addEventListener('click', ()=>shift(1));
   });
   // 머리 문장 + 진행 막대 + 한 줄 설명
   function setHero(prefix, title, pct, sub){
@@ -4245,7 +4287,7 @@ async function ptBuildPptx(JSZip, tplBuf, d){
   // ---------- 버전 / 서비스워커 ----------
   // sw.js 의 VERSION 과 같이 올린다. 등록 주소에 버전을 붙여서 새 버전을 올리면
   // 브라우저가 반드시 새 서비스워커를 받아가게 한다.
-  const APP_VERSION = '2026.12.01';
+  const APP_VERSION = '2026.12.02';
   { const v = document.getElementById('appVersionLabel'); if(v) v.textContent = APP_VERSION; }
 
   if('serviceWorker' in navigator){
