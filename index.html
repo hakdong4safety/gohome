@@ -73,7 +73,7 @@
     body{padding-bottom:48px;}
     .app-header{margin-left:232px;padding-top:22px;}
     .container{margin-left:232px;margin-right:0;max-width:calc(100vw - 232px);padding-top:8px;}
-    #tabNav{flex-direction:column;left:0;top:0;right:auto;bottom:0;width:232px;height:auto;padding:28px 14px;gap:4px;border-top:none;border-right:1px solid var(--g200);}
+    #tabNav{flex-direction:column;left:0;top:0;right:auto;bottom:0;width:232px;height:auto;padding:88px 14px 28px;gap:4px;border-top:none;border-right:1px solid var(--g200);}
     #tabNav .tab-btn{flex:none;flex-direction:row;justify-content:flex-start;gap:12px;padding:13px 14px;font-size:15.5px;border-radius:12px;color:var(--g600);}
     #tabNav .tab-btn.active{background:var(--g100);color:var(--g900);}
   }
@@ -495,6 +495,10 @@
   .export-item-card{min-height:72px;}
   .export-item-card .ei-label{font-size:17px;}
   .export-hint{display:none;}
+
+  .pt-row.flash{animation:ptflash 1.8s ease;}
+  @keyframes ptflash{0%,35%{background:var(--blue-soft);}100%{background:#fff;}}
+  .pt-quick .pt-f{gap:14px 10px;}
 
   /* 시트 */
   .modal-title{font-size:22px;}
@@ -1571,6 +1575,12 @@ async function ptBuildPptx(JSZip, tplBuf, d){
     spin.classList.remove('show');
     renderPTList();
   }
+  function ptFlash(id){
+    const el = document.querySelector(`.pt-row[data-id="${CSS.escape(id)}"]`);
+    if(!el) return;
+    el.scrollIntoView({ behavior:'smooth', block:'center' });
+    el.classList.add('flash'); setTimeout(()=>el.classList.remove('flash'), 1800);
+  }
   function renderPTList(){
     const wrap = document.getElementById('ptList');
     const done = ptList.filter(it=>it.done).length;
@@ -1582,7 +1592,7 @@ async function ptBuildPptx(JSZip, tplBuf, d){
     document.getElementById('ptCount').textContent = '';
     if(!ptList.length){
       const seed = PT_SEED[ptMonth];
-      wrap.innerHTML = `<div class="empty-state">이 달에 등록된 일정이 없습니다.<br>아래 <b>일정(업체) 추가</b>로 협력사·담당·예정일을 넣어주세요.</div>`
+      wrap.innerHTML = `<div class="empty-state">이 달 일정이 없어요.<br>아래 <b>일정 추가</b>로 협력사와 날짜를 넣어주세요.</div>`
         + (seed ? `<div class="frow-add f-add-card" id="ptSeedBtn">일정표 사진의 ${seed.length}개 업체 한 번에 넣기</div>` : '');
       const sb = document.getElementById('ptSeedBtn');
       if(sb) sb.addEventListener('click', async ()=>{
@@ -1603,7 +1613,7 @@ async function ptBuildPptx(JSZip, tplBuf, d){
       let tm = '';
       if(it.time){ const [hh, mi] = it.time.split(':'); tm = (mi === '00' ? `${parseInt(hh,10)}시` : `${parseInt(hh,10)}:${mi}`); }
       const subParts = [tm, it.trade ? `<em>${escapeHtml(it.trade)}</em>` : '', it.manager ? `담당 ${escapeHtml(it.manager)}` : ''].filter(Boolean);
-      return `<div class="pt-row ${it.done?'done':(hasData?'has':'')}" data-i="${i}">
+      return `<div class="pt-row ${it.done?'done':(hasData?'has':'')}" data-i="${i}" data-id="${escapeAttr(it.id)}">
         <div class="dt ${it.date === today ? 'today' : ''}"><b>${it.date ? dd : '-'}</b><span>${it.date === today ? '오늘' : dw}</span></div>
         <div class="bd"><b>${escapeHtml(it.company)}</b>
           <span>${subParts.join(' · ')}</span></div>
@@ -1659,17 +1669,21 @@ async function ptBuildPptx(JSZip, tplBuf, d){
       item = { id: ptNewId(), company:'', trade:'', date: base, time:'13:00', manager:'', done:false, photoCount:0, resultCount:0 };
       d = ptNormDetail(null, item);
     }
-    ptEdit = { idx, item, d };
-    modalMode = { type:'PT' };
-    setModalAux(true);
+    const quick = idx < 0;                 // 새 일정: 일정 칸만 받는 간단한 화면
+    ptEdit = { idx, item, d, quick };
+    modalMode = { type:'PT', quick };
+    setModalAux(!quick);
     pendingSlotIdx = null;
-    modalTitle.textContent = idx >= 0 ? `순회점검 · ${item.company}` : '새 순회점검 일정';
+    modalTitle.textContent = quick ? '일정 추가' : `순회점검 · ${item.company}`;
     modalCutToggle.style.display = 'none';
     modalHint.style.display = 'block';
-    modalHint.innerHTML = idx >= 0 ? `${ptWhen(item)}${item.trade ? ' · ' + escapeHtml(item.trade) : ''}${item.manager ? ' · 담당 ' + escapeHtml(item.manager) : ''}` : '협력사와 예정일을 넣어주세요.';
+    modalHint.innerHTML = quick ? '사진은 일정을 만든 뒤 목록에서 업체를 눌러 올려요.'
+      : `${ptWhen(item)}${item.trade ? ' · ' + escapeHtml(item.trade) : ''}${item.manager ? ' · 담당 ' + escapeHtml(item.manager) : ''}`;
+    document.getElementById('modalSaveBtn').textContent = quick ? '추가' : '저장';
     renderModalPhotoGrid(null);
     modalOpenedAs = JSON.stringify(modalSnapshot());
     modalOverlay.classList.add('show');
+    if(quick){ const c = modalPhotoGrid.querySelector('.pt-quick input'); if(c) setTimeout(()=>c.focus(), 80); }
   }
   function ptField(label, value, on, opt){
     const w = document.createElement('div'); if(opt && opt.full) w.className = 'full';
@@ -1693,8 +1707,25 @@ async function ptBuildPptx(JSZip, tplBuf, d){
     });
     return seg;
   }
+  // 일정 추가: 협력사 · 날짜 · 시간 · 공종 · 담당자 만
+  function renderPTQuick(){
+    const it = ptEdit.item, d = ptEdit.d;
+    const wrap = document.createElement('div'); wrap.className = 'pt-edit pt-quick';
+    const f = document.createElement('div'); f.className = 'pt-f';
+    f.appendChild(ptField('협력사', it.company, v=>{ it.company = v; }, { full:true, ph:'예: ㈜태흥건설' }));
+    f.appendChild(ptField('날짜', it.date, v=>{ it.date = v; d.inspectDate = v; d.evalDate = v; }, { type:'date' }));
+    f.appendChild(ptField('시간', it.time, v=>{ it.time = v; }, { type:'time' }));
+    f.appendChild(ptField('작업공종', it.trade, v=>{ it.trade = v; d.target = v; }, { ph:'예: 골조' }));
+    f.appendChild(ptField('담당자', it.manager, v=>{ it.manager = v; }, { ph:'예: 홍길동' }));
+    wrap.appendChild(f);
+    modalPhotoGrid.appendChild(wrap);
+    // 협력사 칸에서 엔터 = 추가
+    const c = wrap.querySelector('input'); if(c) c.addEventListener('keydown', e=>{ if(e.key === 'Enter'){ e.preventDefault(); document.getElementById('modalSaveBtn').click(); } });
+  }
+
   function renderPTModal(){
     const it = ptEdit.item, d = ptEdit.d;
+    if(ptEdit.quick){ renderPTQuick(); return; }
     const isNew = ptEdit.idx < 0;
     if(ptEdit.openSched === undefined){ ptEdit.openSched = isNew; ptEdit.openOver = false; }
     const wrap = document.createElement('div'); wrap.className = 'pt-edit';
@@ -4112,8 +4143,14 @@ async function ptBuildPptx(JSZip, tplBuf, d){
         ok = await saveASlotsAll(registerDate, g, fin.slots, prevLen);
         if(perPage && ok) ok = await sSet(`day:${registerDate}:${g}tags`, JSON.stringify(fin.tags));
       } else if(modalMode.type === 'PT'){
+        const wasQuick = !!ptEdit.quick, newId = ptEdit.item.id;
         ok = await ptPersist();
         if(ok === null) return;
+        if(ok && wasQuick){
+          closeModal(); renderPTList(); ptFlash(newId);
+          toast('일정을 만들었어요. 눌러서 사진을 올려요');
+          return;
+        }
         if(ok) renderPTList();
       } else if(modalMode.type === 'CT'){
         const pg = { company: (ctEdit.company||'').trim(),
@@ -4179,7 +4216,7 @@ async function ptBuildPptx(JSZip, tplBuf, d){
       renderASlots(); renderBStatus();
       closeModal();
     } finally {
-      btn.disabled = false; btn.textContent = '저장';
+      btn.disabled = false; btn.textContent = (modalMode && modalMode.quick) ? '추가' : '저장';
     }
   });
 
@@ -4208,7 +4245,7 @@ async function ptBuildPptx(JSZip, tplBuf, d){
   // ---------- 버전 / 서비스워커 ----------
   // sw.js 의 VERSION 과 같이 올린다. 등록 주소에 버전을 붙여서 새 버전을 올리면
   // 브라우저가 반드시 새 서비스워커를 받아가게 한다.
-  const APP_VERSION = '2026.11.30';
+  const APP_VERSION = '2026.12.01';
   { const v = document.getElementById('appVersionLabel'); if(v) v.textContent = APP_VERSION; }
 
   if('serviceWorker' in navigator){
