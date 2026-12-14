@@ -504,6 +504,67 @@
   .pt-row.flash{animation:ptflash 1.8s ease;}
   @keyframes ptflash{0%,35%{background:var(--blue-soft);}100%{background:#fff;}}
   .pt-quick .pt-f{gap:14px 10px;}
+  /* 순회점검: 일정표 가져오기 */
+  .pti-file{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;min-height:64px;border:none;border-radius:16px;background:var(--blue-soft);color:var(--brand-text);font-size:17px;font-weight:700;cursor:pointer;}
+  .pti-file:active{filter:brightness(.97);}
+  .pti-or{display:flex;align-items:center;gap:12px;color:var(--g400);font-size:13px;font-weight:600;margin:16px 0;}
+  .pti-or::before,.pti-or::after{content:"";flex:1;height:1px;background:var(--g200);}
+  .pti-paste{min-height:112px;resize:vertical;line-height:1.45;font-size:15px;margin-bottom:8px;}
+  .pti-err{background:var(--red-soft);color:var(--red);border-radius:12px;padding:12px 14px;font-size:14px;font-weight:600;line-height:1.5;margin-top:12px;word-break:keep-all;}
+  .pti-notes{list-style:none;margin:18px 0 0;padding:0;font-size:13.5px;color:var(--g500);line-height:1.6;word-break:keep-all;}
+  .pti-notes li{position:relative;padding-left:12px;}
+  .pti-notes li + li{margin-top:4px;}
+  .pti-notes li::before{content:"";position:absolute;left:0;top:.72em;width:4px;height:4px;border-radius:50%;background:var(--g300);}
+  .pti-notes b{color:var(--g700);font-weight:600;}
+  .pti-src{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--g500);margin-bottom:14px;min-width:0;}
+  .pti-src span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .pti-link{margin-left:auto;flex:none;background:none;border:none;color:var(--brand-text);font-weight:600;font-size:14px;padding:6px 0;}
+  .pti-warn{background:#FFF7E5;border-radius:16px;padding:16px;}
+  .pti-warn > b{display:block;font-size:15.5px;font-weight:700;color:var(--g900);line-height:1.45;word-break:keep-all;}
+  .pti-warn > span{display:block;font-size:13.5px;color:var(--g600);margin-top:2px;}
+  .pti-choice{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:12px;}
+  .pti-choice button{background:#fff;border:none;box-shadow:inset 0 0 0 1.5px var(--g200);border-radius:12px;min-height:62px;padding:8px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;}
+  .pti-choice button b{font-size:16.5px;font-weight:700;color:var(--g900);}
+  .pti-choice button span{font-size:12.5px;font-weight:500;color:var(--g500);}
+  .pti-choice button.on{box-shadow:inset 0 0 0 2px var(--blue-press);background:var(--blue-soft);}
+  .pti-choice button.on b{color:var(--brand-text);}
+  .pti-month{display:flex;align-items:center;gap:4px;background:var(--g50);border-radius:14px;padding:6px 6px 6px 16px;}
+  .pti-month span{font-size:14px;font-weight:600;color:var(--g600);margin-right:auto;}
+  .pti-month b{font-size:16px;font-weight:700;color:var(--g900);min-width:96px;text-align:center;}
+  .pti-month button{width:40px;height:40px;border:none;border-radius:10px;background:#fff;font-size:22px;line-height:1;color:var(--g700);padding:0 0 3px;}
+  .pti-badnote{font-size:13.5px;color:#B26A00;margin-top:8px;line-height:1.5;word-break:keep-all;}
+  .pti-badnote.quiet{color:var(--g500);margin-top:10px;}
+  .pti .pt-sec{margin-top:22px;}
+  .pti .pt-sec:first-child{margin-top:4px;}
+  .pti-all{margin-left:auto;background:none;border:none;color:var(--brand-text);font-size:14px;font-weight:600;padding:4px 0;}
+  .pti-loading{font-size:13.5px;color:var(--g500);margin:-4px 0 8px;}
+  .pti-list{border-radius:16px;box-shadow:inset 0 0 0 1px var(--g200);overflow:hidden;}
+  .pti-empty{padding:22px 16px;text-align:center;color:var(--g500);font-size:14.5px;}
+  .pti-row{display:flex;align-items:center;gap:12px;padding:12px 14px;min-height:64px;cursor:pointer;background:#fff;}
+  .pti-row + .pti-row{border-top:1px solid var(--g100);}
+  .pti-row input[type=checkbox]{width:22px;height:22px;min-height:0;flex:none;margin:0;accent-color:var(--brand-text);}
+  .pti-row .dt{width:40px;flex:none;text-align:center;}
+  .pti-row .dt b{display:block;font-size:19px;font-weight:700;letter-spacing:-.03em;line-height:1.1;color:var(--g900);}
+  .pti-row .dt.sm b{font-size:15px;}
+  .pti-row .dt span{display:block;font-size:12.5px;font-weight:500;color:var(--g500);margin-top:1px;}
+  .pti-row .dt.bad span{color:var(--red);font-weight:700;}
+  .pti-row .bd{flex:1;min-width:0;}
+  .pti-row .bd b{display:block;font-size:15.5px;font-weight:600;color:var(--g900);word-break:keep-all;line-height:1.35;}
+  .pti-row .bd span{display:block;font-size:13px;color:var(--g500);margin-top:1px;word-break:keep-all;}
+  .pti-row .bd em{font-style:normal;}
+  .pti-row .bd em.bad{color:var(--red);font-weight:600;}
+  .pti-row.off .bd b,.pti-row.off .dt b{color:var(--g400);}
+  .pti-row .tag{flex:none;font-size:12.5px;font-weight:600;padding:4px 8px;border-radius:8px;white-space:nowrap;}
+  .pti-row .tag.new{background:var(--blue-soft);color:var(--brand-text);}
+  .pti-row .tag.upd{background:#FFF1D6;color:#A35F00;}
+  .pti-row .tag.same{background:var(--g100);color:var(--g500);}
+  .pti-skip{margin-top:16px;background:var(--g50);border-radius:14px;padding:14px 16px;font-size:13.5px;color:var(--g600);line-height:1.55;word-break:keep-all;}
+  .pti-skip b{display:block;color:var(--g800);font-weight:600;font-size:14px;}
+  .pti-skip span{display:block;}
+  .pti-skip b + span{margin-top:2px;}
+  .pti-skip span + b{margin-top:10px;}
+  .modal-box.drop{box-shadow:inset 0 0 0 3px var(--blue);}
+  @media (hover:hover){ .pti-row:hover{background:var(--g50);} .pti-choice button:not(.on):hover{background:var(--g50);} }
 
   /* 시트 */
   .modal-title{font-size:22px;}
@@ -623,8 +684,9 @@
       </div>
       <div class="day-loading" id="ptLoading">불러오는 중…</div>
 
-      <div class="action-bar">
-        <button class="export-all-btn" id="ptAddBtn"><span>일정 추가</span></button>
+      <div class="action-bar action-bar-2">
+        <button class="export-all-btn" id="ptAddBtn"><span class="icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><span>일정 추가</span></button>
+        <button class="export-all-btn ghost" id="ptImportBtn" title="받은 일정표(엑셀)로 한 번에 넣기"><span class="icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/><path d="M3.5 9h17M3.5 14.5h17M9.5 9v11.5"/></svg></span><span class="ex-label">표 가져오기</span></button>
       </div>
 
       <div class="section-heading">협력사<span class="sh-count" id="ptCount"></span></div>
@@ -1558,12 +1620,6 @@ async function ptBuildPptx(JSZip, tplBuf, d){
   let ptList = [];                          // 그 달 일정 [{id, company, trade, date, time, manager, done, photoCount, resultCount}]
   let ptReqToken = 0;
   let ptEdit = null;                        // 편집 중 { idx, item, d }
-  // 사진으로 받은 2026년 12월 일정표 (협력사, 공종, 일, 담당자)
-  const PT_SEED = { '2026-12': [
-    ['대하산업개발㈜','설비',17,'이상훈'], ['해성산업개발㈜','설비',17,'이상재'], ['주식회사 지에프에스','소방전기',18,'임경찬'],
-    ['삼언전공㈜','전기',18,'이상재'], ['㈜유림','전기',18,'이상훈'], ['㈜태흥건설','골조',19,'박두봉/편정훈'],
-    ['㈜브라더건설','골조',20,'이상재'], ['㈜삼마토건','토목',21,'편정훈'], ['아이파크현대산업개발','직영공사',23,'임경찬'],
-    ['캠파트너스','감시단',24,'임경찬'], ['유림앤테크','안전시설물',25,'이상훈'] ] };
   function ptNewId(){ return 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2,6); }
   async function loadPTList(ym){ const raw = await sGet(`pt:list:${ym}`); if(!raw) return []; try{ const a = JSON.parse(raw); return Array.isArray(a) ? a : []; }catch(e){ return []; } }
   async function savePTList(ym, list){ return await sSet(`pt:list:${ym}`, JSON.stringify(list)); }
@@ -1633,17 +1689,7 @@ async function ptBuildPptx(JSZip, tplBuf, d){
             ptList.length ? `${ptList.length}곳 중 ${done}곳 마쳤어요` + (has ? ` · 작성 중 ${has}곳` : '') : '');
     document.getElementById('ptCount').textContent = '';
     if(!ptList.length){
-      const seed = PT_SEED[ptMonth];
-      wrap.innerHTML = `<div class="empty-state">이 달 일정이 없어요.<br>아래 <b>일정 추가</b>로 협력사와 날짜를 넣어주세요.</div>`
-        + (seed ? `<div class="frow-add f-add-card" id="ptSeedBtn">일정표 사진의 ${seed.length}개 업체 한 번에 넣기</div>` : '');
-      const sb = document.getElementById('ptSeedBtn');
-      if(sb) sb.addEventListener('click', async ()=>{
-        ptList = seed.map(([company, trade, day, manager], i)=>({ id: ptNewId()+i, company, trade, date: `${ptMonth}-${String(day).padStart(2,'0')}`, time:'13:00', manager, done:false, photoCount:0, resultCount:0 }));
-        ptSortList(ptList);
-        const ok = await savePTList(ptMonth, ptList);
-        toast(ok ? `${ptList.length}개 업체 일정을 넣었습니다. 날짜·담당은 눌러서 고칠 수 있어요` : '저장 실패');
-        renderPTList();
-      });
+      wrap.innerHTML = `<div class="empty-state">이 달 일정이 없어요.<br>받은 일정표는 <b>표 가져오기</b>로 한 번에,<br>한 곳씩은 <b>일정 추가</b>로 넣어요.</div>`;
       return;
     }
     const today = todayStr();
@@ -1920,6 +1966,660 @@ async function ptBuildPptx(JSZip, tplBuf, d){
     }
     return ok;
   }
+
+
+  // ---------- 순회점검: 일정표 가져오기 (엑셀·CSV 파일, 엑셀·한글에서 복사한 표) ----------
+  // 표는 2차원 배열(grid)로 바꿔서 읽는다. 칸 = { t: 글자, d: 엑셀 날짜(Date), m: 병합된 칸의 나머지 부분인지 }
+  // PTI-PARSE-START
+  function ptiCell(t, d, m){ return { t: (t == null ? '' : String(t)), d: d || null, m: !!m }; }
+  function ptiClean(s){
+    return String(s == null ? '' : s).replace(/\r\n?/g, '\n').replace(/ /g, ' ').replace(/[ \t\f\v]+/g, ' ')
+      .split('\n').map(x=>x.trim()).filter(Boolean).join('\n');
+  }
+  function ptiPad(n){ return String(n).padStart(2, '0'); }
+  // 엑셀 시트 → grid (병합된 칸은 맨 위·왼쪽 칸에만 글자가 있다)
+  function ptiGridFromSheet(ws){
+    const grid = [];
+    const nR = Math.min(ws.rowCount || 0, 600), nC = Math.min(ws.columnCount || 0, 40);
+    for(let r=1;r<=nR;r++){
+      const row = [];
+      for(let c=1;c<=nC;c++){
+        const cell = ws.getCell(r, c);
+        if(cell.master && cell.master !== cell && cell.master.address !== cell.address){ row.push(ptiCell('', null, true)); continue; }
+        let v = cell.value;
+        if(v && typeof v === 'object' && !(v instanceof Date)){
+          if(Array.isArray(v.richText)) v = v.richText.map(x=>x.text || '').join('');
+          else if('result' in v) v = v.result;
+          else if('text' in v) v = v.text;
+          else if(v.error) v = '';
+          else v = '';
+          if(v && typeof v === 'object' && !(v instanceof Date)) v = '';
+        }
+        if(v instanceof Date) row.push(ptiCell('', v, false));
+        else row.push(ptiCell(ptiClean(v), null, false));
+      }
+      grid.push(row);
+    }
+    grid.merged = true;
+    return grid;
+  }
+  // 복사한 표(HTML) → grid. 엑셀·한글·구글시트는 복사할 때 rowspan/colspan 이 있는 표를 같이 넘겨준다.
+  function ptiCellText(el){
+    let out = '';
+    const walk = (n)=>{
+      if(n.nodeType === 3){ out += n.nodeValue.replace(/\s+/g, ' '); return; }
+      if(n.nodeType !== 1) return;
+      const tag = n.tagName;
+      if(tag === 'BR'){ out += '\n'; return; }
+      if(tag === 'STYLE' || tag === 'SCRIPT') return;
+      const block = /^(P|DIV|LI|H\d)$/.test(tag);
+      if(block && out && !out.endsWith('\n')) out += '\n';
+      n.childNodes.forEach(walk);
+      if(block) out += '\n';
+    };
+    walk(el);
+    return ptiClean(out);
+  }
+  function ptiGridFromHtml(html){
+    const doc = new DOMParser().parseFromString(html, 'text/html');
+    const tables = Array.from(doc.querySelectorAll('table')).filter(t=>!t.querySelector('table'));
+    if(!tables.length) return null;
+    const tbl = tables.reduce((a, b)=> (b.rows.length > a.rows.length ? b : a));
+    const grid = [];
+    Array.from(tbl.rows).forEach((tr, r)=>{
+      grid[r] = grid[r] || [];
+      let c = 0;
+      Array.from(tr.cells).forEach(td=>{
+        while(grid[r][c]) c++;
+        const rs = Math.max(1, Math.min(200, parseInt(td.getAttribute('rowspan') || '1', 10) || 1));
+        const cs = Math.max(1, Math.min(40, parseInt(td.getAttribute('colspan') || '1', 10) || 1));
+        const t = ptiCellText(td);
+        for(let i=0;i<rs;i++) for(let j=0;j<cs;j++){
+          grid[r+i] = grid[r+i] || [];
+          grid[r+i][c+j] = (i === 0 && j === 0) ? ptiCell(t) : ptiCell('', null, true);
+        }
+        c += cs;
+      });
+    });
+    const w = Math.max(0, ...grid.map(r=>r ? r.length : 0));
+    const out = grid.map(r=>{ const o = []; for(let i=0;i<w;i++) o.push((r && r[i]) || ptiCell('')); return o; });
+    out.merged = true;
+    return out;
+  }
+  // 붙여넣은 글자(탭 구분) 또는 CSV → grid. 엑셀은 줄바꿈이 있는 칸을 "..." 로 감싸서 준다.
+  function ptiGridFromText(text){
+    text = String(text || '').replace(/^﻿/, '').replace(/\r\n?/g, '\n');
+    const head = text.split('\n').slice(0, 6).join('\n');
+    const delim = head.indexOf('\t') >= 0 ? '\t' : (head.indexOf(',') >= 0 ? ',' : (head.indexOf(';') >= 0 ? ';' : '\t'));
+    const rows = []; let row = [], cur = '', q = false;
+    for(let i=0;i<text.length;i++){
+      const ch = text[i];
+      if(q){
+        if(ch === '"'){ if(text[i+1] === '"'){ cur += '"'; i++; } else q = false; }
+        else cur += ch;
+      } else if(ch === '"' && cur.trim() === ''){ q = true; cur = ''; }
+      else if(ch === delim){ row.push(cur); cur = ''; }
+      else if(ch === '\n'){ row.push(cur); rows.push(row); row = []; cur = ''; }
+      else cur += ch;
+    }
+    if(cur !== '' || row.length){ row.push(cur); rows.push(row); }
+    const w = Math.max(0, ...rows.map(r=>r.length));
+    const out = rows.filter(r=>r.some(x=>String(x).trim())).map(r=>{ const o = []; for(let i=0;i<w;i++) o.push(ptiCell(ptiClean(r[i] || ''))); return o; });
+    out.merged = false;
+    return out;
+  }
+  function ptiDecode(buf){
+    try{ return new TextDecoder('utf-8', { fatal:true }).decode(buf); }
+    catch(e){ try{ return new TextDecoder('euc-kr').decode(buf); }catch(e2){ return new TextDecoder().decode(buf); } }
+  }
+
+  // 머리글 칸이 무슨 칸인지
+  function ptiKey(s){ return String(s || '').replace(/[\s()（）\[\]·.:_\-]/g, ''); }
+  function ptiColRole(t){
+    const k = ptiKey(t);
+    if(!k || k.length > 24) return '';
+    if(k.length <= 10 && /협력|업체|회사명|^회사$|시공사|하도급|하수급/.test(k)) return 'company';
+    if(k.length <= 10 && /담당|점검자|확인자|입회|평가자/.test(k)) return 'manager';
+    if(/^(점검|평가)?(시간|시각)$/.test(k)) return 'time';
+    if(k.length <= 10 && /공종|작업내용|^작업$|공사종류|^공사$|^분야$|^업종$/.test(k)) return 'trade';
+    if(/일정|일자|날짜|일시|예정|평가|점검일|실시|^일$/.test(k)) return 'date';
+    return '';
+  }
+  const PTI_CO_HINT = /주식회사|㈜|\(\s*주\s*\)|건설|산업|개발|전기|전공|토건|토목|설비|엔지니어링|엔테크|앤테크|테크|기술|공영|이엔씨|E&C|ENG|산전|환경|파트너스/i;
+  // 날짜 칸 글자 → { y, m, d, dow, time } / { none } (일정 없음 '-') / { bad, raw } / null (빈 칸)
+  function ptiParseWhen(cell){
+    if(!cell) return null;
+    if(cell.d instanceof Date && !isNaN(cell.d)){
+      const D = cell.d, hh = D.getUTCHours(), mi = D.getUTCMinutes();
+      const time = (hh || mi) ? `${ptiPad(hh)}:${ptiPad(mi)}` : '';
+      if(D.getUTCFullYear() < 1950) return time ? { timeOnly:true, time } : null;   // 엑셀 '시간'만 있는 칸
+      return { y: D.getUTCFullYear(), m: D.getUTCMonth()+1, d: D.getUTCDate(), dow:'', time };
+    }
+    const raw = String(cell.t || '').trim();
+    if(!raw) return null;
+    let s = raw.replace(/\s+/g, ' ');
+    if(/^[-–—~_xX×\/.·\s]+$/.test(s) || /^(미정|없음|해당\s*없음|n\/?a|추후\s*통보|추후|보류|제외|-\s*-)$/i.test(s)) return { none:true, raw };
+    let y = 0, m = 0, d = 0, dow = '', time = '';
+    const wd = s.match(/\(\s*([월화수목금토일])\s*(?:요일)?\s*\)/) || s.match(/([월화수목금토일])요일/);
+    if(wd){ dow = wd[1]; s = s.replace(wd[0], ' '); }
+    let mt;
+    if((mt = s.match(/(20\d{2}|\d{2})\s*[.\-\/년]\s*(\d{1,2})\s*[.\-\/월]\s*(\d{1,2})\s*일?/))){
+      y = parseInt(mt[1], 10); if(y < 100) y += 2000; m = parseInt(mt[2], 10); d = parseInt(mt[3], 10); s = s.replace(mt[0], ' ');
+    } else if((mt = s.match(/(\d{1,2})\s*월\s*(\d{1,2})\s*일?/))){
+      m = parseInt(mt[1], 10); d = parseInt(mt[2], 10); s = s.replace(mt[0], ' ');
+    } else if((mt = s.match(/(^|[^\d:])(\d{1,2})\s*[\/.]\s*(\d{1,2})(?![\d:])/))){
+      m = parseInt(mt[2], 10); d = parseInt(mt[3], 10); s = s.replace(mt[0], mt[1] + ' ');
+    } else if((mt = s.match(/(\d{1,2})\s*일/))){
+      d = parseInt(mt[1], 10); s = s.replace(mt[0], ' ');
+    } else if((mt = s.match(/^\s*(\d{1,2})\s*$/))){
+      d = parseInt(mt[1], 10); s = '';
+    }
+    // 시간
+    let h = -1, mm = 0, ap = '';
+    if((mt = s.match(/(오전|오후|AM|PM)?\s*(\d{1,2})\s*:\s*(\d{2})/i))){ ap = mt[1] || ''; h = parseInt(mt[2], 10); mm = parseInt(mt[3], 10); }
+    else if((mt = s.match(/(오전|오후|AM|PM)?\s*(\d{1,2})\s*시\s*(?:(\d{1,2})\s*분|(반))?/i))){ ap = mt[1] || ''; h = parseInt(mt[2], 10); mm = mt[4] ? 30 : (mt[3] ? parseInt(mt[3], 10) : 0); }
+    if(h >= 0 && h < 24 && mm < 60){
+      if(/오후|pm/i.test(ap) && h < 12) h += 12;
+      else if(/오전|am/i.test(ap) && h === 12) h = 0;
+      else if(!ap && h >= 1 && h <= 5) h += 12;      // "1시 10분" 은 오후로 본다
+      time = `${ptiPad(h)}:${ptiPad(mm)}`;
+    }
+    if(!d){ return time && !m ? { timeOnly:true, time } : { bad:true, raw }; }
+    if(d < 1 || d > 31 || (m && (m < 1 || m > 12))) return { bad:true, raw };
+    return { y, m, d, dow, time };
+  }
+  function ptiDaysIn(y, m){ return new Date(y, m, 0).getDate(); }
+  function ptiDowOf(y, m, d){ return '일월화수목금토'[new Date(y, m-1, d).getDay()]; }
+  function ptiNearYear(m, now){
+    const t = now.getFullYear()*12 + now.getMonth();
+    let best = now.getFullYear(), bd = 1e9;
+    [now.getFullYear()-1, now.getFullYear(), now.getFullYear()+1].forEach(y=>{ const dd = Math.abs(y*12 + m-1 - t); if(dd < bd){ bd = dd; best = y; } });
+    return best;
+  }
+  function ptiNormCo(s){
+    return String(s || '').replace(/\(\s*주\s*\)|㈜|주식회사|\(\s*유\s*\)|유한회사|㈔|\(\s*사\s*\)|사단법인|\(\s*합\s*\)|합자회사/g, '')
+      .replace(/[\s.,·()\[\]（）'"`]/g, '').toLowerCase();
+  }
+  // 머리글 줄 찾기. 못 찾으면 내용으로 칸을 짐작한다.
+  function ptiFindHeader(grid){
+    const lim = Math.min(grid.length, 25);
+    for(let r=0;r<lim;r++){
+      const cols = {};
+      grid[r].forEach((c, i)=>{ if(c.m) return; const role = ptiColRole(c.t); if(role && cols[role] === undefined) cols[role] = i; });
+      if(cols.company !== undefined && cols.date !== undefined) return { row:r, cols };
+    }
+    // 머리글이 없거나 낯선 이름일 때: 회사처럼 보이는 칸, 날짜처럼 읽히는 칸이 가장 많은 열
+    const w = grid.length ? grid[0].length : 0;
+    let coCol = -1, coScore = 0, dtCol = -1, dtScore = 0, mgCol = -1, mgScore = 0;
+    for(let c=0;c<w;c++){
+      let co = 0, dt = 0, mg = 0, n = 0;
+      grid.forEach(row=>{
+        const cell = row[c]; if(!cell || cell.m || (!cell.t && !cell.d)) return; n++;
+        if(PTI_CO_HINT.test(cell.t)) co++;
+        if(!/^\d+$/.test(cell.t)){ const p = ptiParseWhen(cell); if(p && (p.none || p.d)) dt++; }
+        if(/^[가-힣]{2,4}(\s*[\/,\n]\s*[가-힣]{2,4})*$/.test(cell.t)) mg++;
+      });
+      if(co > coScore){ coScore = co; coCol = c; }
+      if(dt > dtScore){ dtScore = dt; dtCol = c; }
+      if(mg > mgScore && c !== coCol){ mgScore = mg; mgCol = c; }
+    }
+    if(coCol >= 0 && dtCol >= 0 && coCol !== dtCol && coScore >= 2 && dtScore >= 2){
+      const cols = { company: coCol, date: dtCol };
+      if(mgCol >= 0 && mgCol !== coCol && mgCol !== dtCol) cols.manager = mgCol;
+      return { row:-1, cols };
+    }
+    return null;
+  }
+  // 표 제목·머리글의 'N월', '20NN년'
+  function ptiMonthHint(grid, hdr){
+    const texts = [];
+    if(hdr.row >= 0){ const dc = grid[hdr.row][hdr.cols.date]; if(dc && dc.t) texts.push(dc.t); }
+    for(let r=0;r<Math.max(hdr.row, 0);r++) grid[r].forEach(c=>{ if(c.t) texts.push(c.t); });
+    let y = 0, m = 0, src = '';
+    for(const t of texts){
+      const mm = t.match(/(?:^|[^\d])(\d{1,2})\s*월/);
+      if(mm && !m){ const v = parseInt(mm[1], 10); if(v >= 1 && v <= 12){ m = v; src = t; } }
+      const yy = t.match(/(20\d{2})\s*년/);
+      if(yy && !y) y = parseInt(yy[1], 10);
+    }
+    return m ? { y, m, src } : null;
+  }
+  // grid → 줄 목록
+  function ptiBuild(grid){
+    const hdr = ptiFindHeader(grid);
+    if(!hdr) return null;
+    const C = hdr.cols, merged = !!grid.merged;
+    const rows = [];
+    let lastWhen = null, lastCo = '', lastTrade = '', lastTime = '';
+    for(let r = hdr.row + 1; r < grid.length; r++){
+      const g = grid[r];
+      const cc = g[C.company];
+      let company = cc ? cc.t.replace(/\s*\n\s*/g, ' ').trim() : '';
+      if(cc && cc.m) company = lastCo;
+      const dc = C.date !== undefined ? g[C.date] : null;
+      const dateEmpty = !dc || dc.m || (!dc.t && !dc.d);
+      if(!company){ if(!dateEmpty) lastWhen = ptiParseWhen(dc); continue; }
+      if(/^(※|\*|합\s*계|소\s*계|계$|비\s*고|주\s*\))/.test(company)) continue;
+      if(ptiColRole(company) === 'company') continue;            // 표 중간에 머리글이 한 번 더 있는 경우
+      lastCo = company;
+      let when, filled = false;
+      if(!dateEmpty){ when = ptiParseWhen(dc); lastWhen = when; }
+      else { when = lastWhen; filled = true; }                    // 병합된 날짜 칸 / 빈 칸 → 위 날짜를 이어받는다
+      let time = when && when.time ? when.time : '';
+      if(C.time !== undefined){
+        const tc = g[C.time];
+        if(tc && !tc.m && (tc.t || tc.d)){ const p = ptiParseWhen(tc); lastTime = (p && p.time) || ''; }
+        if(lastTime) time = lastTime;
+      }
+      let trade = '';
+      if(C.trade !== undefined){
+        const tc = g[C.trade];
+        if(tc && tc.m) trade = lastTrade; else trade = tc ? tc.t.replace(/\s*\n\s*/g, ' ') : '';
+        lastTrade = trade;
+      }
+      rows.push({ r, company, when, filled, time, trade, manager:'', mc: C.manager !== undefined ? g[C.manager] : null });
+    }
+    // 담당자: 병합된 칸은 줄 수만큼 나눠주고(편정훈↵이상재 → 두 업체에 한 명씩), 아니면 '/'로 잇는다
+    for(let i=0;i<rows.length;i++){
+      const mc = rows[i].mc;
+      if(!mc || mc.m || !mc.t) continue;
+      const lines = mc.t.split('\n').map(x=>x.trim()).filter(Boolean);
+      const group = [i];
+      for(let j=i+1;j<rows.length;j++){
+        const mj = rows[j].mc;
+        if(mj && mj.m){ group.push(j); continue; }
+        if(!merged && mj && !mj.t && rows[j].filled){ group.push(j); continue; }   // 붙여넣은 글자: 병합 정보가 없어 빈 칸 + 날짜 이어받은 줄을 같은 묶음으로 본다
+        break;
+      }
+      if(group.length > 1 && lines.length === group.length) group.forEach((j, k)=>{ rows[j].manager = lines[k]; });
+      else { const one = lines.join('/').replace(/\s*\/\s*/g, '/'); group.forEach(j=>{ rows[j].manager = one; }); }
+    }
+    rows.forEach(x=>{ delete x.mc; });
+    return { rows, hint: ptiMonthHint(grid, hdr), hdr };
+  }
+  // 넣을 달 정하기: 표 제목의 달과 요일이 맞는 달이 다르면 고르게 한다
+  function ptiResolve(rows, hint, viewYm, now){
+    now = now || new Date();
+    const dayRows = rows.filter(x=>x.when && x.when.d && !x.when.m);
+    const withDow = dayRows.filter(x=>x.when.dow);
+    const cands = [];
+    const add = (y, m, why)=>{ if(m < 1 || m > 12) return; let c = cands.find(k=>k.y === y && k.m === m); if(!c){ c = { y, m, why:[] }; cands.push(c); } if(why) c.why.push(why); return c; };
+    let titleC = null;
+    if(hint && hint.m) titleC = add(hint.y || ptiNearYear(hint.m, now), hint.m, 'title');
+    const [vy, vm] = viewYm.split('-').map(Number);
+    const viewC = add(vy, vm, 'view');
+    for(let k=-3;k<=9;k++){ const t = new Date(now.getFullYear(), now.getMonth() + k, 1); add(t.getFullYear(), t.getMonth() + 1); }
+    cands.forEach(c=>{
+      c.ym = `${c.y}-${ptiPad(c.m)}`;
+      c.bad = withDow.filter(x=>x.when.d > ptiDaysIn(c.y, c.m) || ptiDowOf(c.y, c.m, x.when.d) !== x.when.dow).length;
+      c.over = dayRows.filter(x=>x.when.d > ptiDaysIn(c.y, c.m)).length;
+    });
+    const base = titleC || viewC;
+    const dist = c=> Math.abs((c.y*12 + c.m) - (base.y*12 + base.m));
+    const okC = cands.filter(c=>c.bad === 0 && c.over === 0).sort((a, b)=> dist(a) - dist(b) || (b.why.length - a.why.length));
+    if(!dayRows.length) return { ym: base.ym, need: false };
+    if(titleC){
+      if(!withDow.length || (titleC.bad === 0 && titleC.over === 0)) return { ym: titleC.ym, need: true, title: titleC };
+      const alt = okC.find(c=>c !== titleC);
+      if(alt) return { ym: null, need: true, conflict: { title: titleC, dow: alt } };
+      return { ym: titleC.ym, need: true, title: titleC };
+    }
+    if(withDow.length && okC.length) return { ym: okC[0].ym, need: true, byDow: true };
+    return { ym: viewC.ym, need: true };
+  }
+  // PTI-PARSE-END
+
+  // ---------- 가져오기 화면 ----------
+  let ptiState = null;
+  const ptiFileInput = document.createElement('input');
+  ptiFileInput.type = 'file';
+  ptiFileInput.accept = '.xlsx,.xlsm,.csv,.tsv,.txt,.xls,.hwp,.hwpx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv';
+  ptiFileInput.className = 'vis-hidden'; ptiFileInput.tabIndex = -1; ptiFileInput.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(ptiFileInput);
+  ptiFileInput.addEventListener('change', async (e)=>{ const f = e.target.files && e.target.files[0]; e.target.value = ''; if(f) await ptiReadFile(f); });
+
+  function openPTImport(){
+    ptiState = { step:'src', text:'', err:'', src:'', rows:[], lists:{}, ym:null, res:null, loading:false };
+    modalMode = { type:'PTI' };
+    setModalAux(false);
+    pendingSlotIdx = null;
+    modalTitle.textContent = '일정표 가져오기';
+    modalCutToggle.style.display = 'none';
+    modalHint.style.display = 'block';
+    modalHint.innerHTML = '받은 일정표를 올리면 <b>협력사·날짜·담당자</b>를 읽어 일정을 한 번에 만들어요.';
+    renderModalPhotoGrid(null);
+    modalOpenedAs = JSON.stringify(modalSnapshot());
+    modalOverlay.classList.add('show');
+  }
+  document.getElementById('ptImportBtn').addEventListener('click', openPTImport);
+
+  function ptiFail(msg){ if(!ptiState) return; ptiState.step = 'src'; ptiState.err = msg; renderModalPhotoGrid(null); }
+  async function ptiReadFile(f){
+    if(!ptiState || !modalMode || modalMode.type !== 'PTI') return;
+    const name = (f.name || '').toLowerCase(), ext = name.indexOf('.') >= 0 ? name.split('.').pop() : '';
+    ptiState.err = '';
+    if(/^image\//.test(f.type || '') || /^(png|jpe?g|heic|heif|gif|webp|bmp)$/.test(ext)){
+      ptiFail('캡처·사진은 글자를 읽지 못해요. 받은 엑셀 파일을 고르거나, 표를 복사해 아래 칸에 붙여넣어 주세요.'); return; }
+    if(ext === 'xls'){ ptiFail('옛 엑셀(.xls) 파일은 읽지 못해요. 엑셀에서 "다른 이름으로 저장 → Excel 통합 문서(.xlsx)"로 저장해 올리거나, 표를 복사해 아래 칸에 붙여넣어 주세요.'); return; }
+    if(ext === 'hwp' || ext === 'hwpx' || ext === 'pdf' || ext === 'docx'){ ptiFail('한글·PDF·워드 파일은 바로 읽지 못해요. 파일을 열어 표를 드래그해 복사한 뒤 아래 칸에 붙여넣어 주세요.'); return; }
+    try{
+      const buf = await f.arrayBuffer();
+      let grids = [];
+      if(ext === 'csv' || ext === 'tsv' || ext === 'txt' || /^text\//.test(f.type || '')){
+        grids = [ptiGridFromText(ptiDecode(buf))];
+      } else {
+        if(typeof ExcelJS === 'undefined'){ ptiFail('엑셀 모듈을 불러오지 못했어요. 인터넷 연결을 확인해주세요.'); return; }
+        const wb = new ExcelJS.Workbook();
+        await wb.xlsx.load(buf);
+        wb.worksheets.forEach(ws=>{ if(ws.state !== 'hidden' && ws.state !== 'veryHidden') grids.push(ptiGridFromSheet(ws)); });
+      }
+      await ptiUse(grids, f.name || '엑셀 파일');
+    }catch(err){
+      console.error('pt import read failed', err);
+      ptiFail('파일을 읽지 못했어요. 엑셀(.xlsx) 파일이 맞는지 확인하거나, 표를 복사해 붙여넣어 주세요.');
+    }
+  }
+  async function ptiUse(grids, src, quiet){
+    let built = null;
+    for(const g of grids){
+      if(!g || !g.length) continue;
+      const b = ptiBuild(g);
+      if(b && b.rows.length && (!built || b.rows.length > built.rows.length)) built = b;
+    }
+    if(!built){
+      if(quiet) return false;
+      ptiFail('표에서 협력사·날짜 칸을 찾지 못했어요. 첫 줄(머리글)에 "협력사", "일정"(또는 날짜), "담당자"가 있는지 확인해주세요.');
+      return false;
+    }
+    const st = ptiState;
+    st.step = 'preview'; st.err = ''; st.src = src; st.rows = built.rows; st.hint = built.hint;
+    st.rows.forEach(x=>{ x.checked = true; x.touched = false; });
+    st.res = ptiResolve(st.rows, st.hint, ptMonth);
+    st.ym = st.res.ym;
+    await ptiPrepare();
+    return true;
+  }
+  function ptiReadText(text, quiet){
+    const g = ptiGridFromText(text);
+    return ptiUse([g], '붙여넣은 표', quiet);
+  }
+  // 줄마다 실제 날짜와 '새로 / 바꿈 / 같음'을 정한다
+  function ptiRowDate(x, ym){
+    const w = x.when;
+    if(!w || w.none || w.bad || w.timeOnly || !w.d) return '';
+    let y, m;
+    if(w.m){ m = w.m; y = w.y || ptiNearYear(m, new Date()); }
+    else { if(!ym) return ''; [y, m] = ym.split('-').map(Number); }
+    if(w.d > ptiDaysIn(y, m)) return '';
+    return `${y}-${ptiPad(m)}-${ptiPad(w.d)}`;
+  }
+  async function ptiPrepare(){
+    const st = ptiState;
+    st.loading = true; renderModalPhotoGrid(null);
+    const need = new Set();
+    st.rows.forEach(x=>{ const dt = ptiRowDate(x, st.ym); if(dt) need.add(dt.slice(0, 7)); });
+    // 공종은 표에 없으면 지난 일정에서 가져온다
+    const base = st.ym || [...need][0];
+    if(base){ const [y, m] = base.split('-').map(Number); for(let k=1;k<=2;k++){ const t = new Date(y, m-1-k, 1); need.add(`${t.getFullYear()}-${ptiPad(t.getMonth()+1)}`); } }
+    for(const ym of need){
+      if(st.lists[ym]) continue;
+      try{ st.lists[ym] = await loadPTList(ym); }catch(e){ console.error(e); st.lists[ym] = []; }
+    }
+    if(ptiState !== st) return;
+    const tradeOf = {};
+    Object.keys(st.lists).sort().forEach(ym=>{ st.lists[ym].forEach(it=>{ if(it.trade) tradeOf[ptiNormCo(it.company)] = it.trade; }); });
+    const used = {};
+    st.rows.forEach(x=>{
+      x.date = ptiRowDate(x, st.ym);
+      x.ok = !!x.date;
+      x.ex = null; x.status = '';
+      if(!x.ok) return;
+      const ym = x.date.slice(0, 7), key = ptiNormCo(x.company);
+      used[ym] = used[ym] || new Set();
+      const ex = (st.lists[ym] || []).find(it=>!used[ym].has(it.id) && ptiNormCo(it.company) === key);
+      x.tradeShow = x.trade || (ex && ex.trade) || tradeOf[key] || '';
+      if(ex){
+        used[ym].add(ex.id); x.ex = ex;
+        const same = ex.date === x.date && (!x.time || ex.time === x.time) && (!x.manager || ex.manager === x.manager);
+        x.status = same ? 'same' : 'upd';
+      } else x.status = 'new';
+      if(!x.touched) x.checked = x.status !== 'same';
+    });
+    st.loading = false;
+    renderModalPhotoGrid(null);
+  }
+  function ptiYmLabel(ym){ const [y, m] = ym.split('-').map(Number); return (y === new Date().getFullYear() ? '' : `${y}년 `) + `${m}월`; }
+
+  function renderPTImport(){
+    const st = ptiState;
+    const wrap = document.createElement('div'); wrap.className = 'pt-edit pti';
+    modalHint.style.display = st.step === 'src' ? 'block' : 'none';
+    if(st.step === 'src'){
+      const fb = document.createElement('button'); fb.type = 'button'; fb.className = 'pti-file'; fb.id = 'ptiFileBtn';
+      fb.innerHTML = `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/><path d="M3.5 9h17M3.5 14.5h17M9.5 9v11.5"/></svg><span>엑셀 파일 고르기</span>`;
+      fb.addEventListener('click', ()=>ptiFileInput.click());
+      wrap.appendChild(fb);
+      const or = document.createElement('div'); or.className = 'pti-or'; or.textContent = '또는'; wrap.appendChild(or);
+      const ta = document.createElement('textarea'); ta.className = 'pti-paste'; ta.id = 'ptiPaste';
+      ta.placeholder = '엑셀·한글에서 표를 복사해 여기에 붙여넣어요';
+      ta.value = st.text || '';
+      const rb = document.createElement('button'); rb.type = 'button'; rb.className = 'btn btn-ghost btn-block'; rb.id = 'ptiReadBtn'; rb.textContent = '붙여넣은 표 읽기';
+      rb.disabled = !ta.value.trim();
+      ta.addEventListener('input', ()=>{ st.text = ta.value; rb.disabled = !ta.value.trim(); });
+      ta.addEventListener('paste', (e)=>{
+        const cd = e.clipboardData;
+        const html = cd ? cd.getData('text/html') : '';
+        if(html && /<table/i.test(html)){
+          const g = ptiGridFromHtml(html);
+          if(g && g.length){
+            e.preventDefault();
+            st.text = cd.getData('text/plain') || '';
+            ptiUse([g, ptiGridFromText(st.text)], '붙여넣은 표');
+            return;
+          }
+        }
+        setTimeout(()=>{ st.text = ta.value; rb.disabled = !ta.value.trim(); if(ta.value.trim()) ptiReadText(ta.value, true); }, 0);
+      });
+      rb.addEventListener('click', ()=>{ if(ta.value.trim()) ptiReadText(ta.value, false); });
+      wrap.appendChild(ta); wrap.appendChild(rb);
+      if(st.err){ const er = document.createElement('div'); er.className = 'pti-err'; er.textContent = st.err; wrap.appendChild(er); }
+      const notes = document.createElement('ul'); notes.className = 'pti-notes';
+      notes.innerHTML = `<li><b>협력사</b>, <b>일정(날짜)</b>, <b>담당자</b> 칸이 있으면 돼요. 공종·시간 칸은 있으면 같이 읽어요.</li>
+        <li>날짜가 '-'인 업체는 일정이 없는 것으로 보고 빼요.</li>
+        <li>합쳐진 칸(18일 13시 10분이 두 업체에 걸친 칸)도 업체마다 나눠 넣어요.</li>
+        <li>넣기 전에 한 번 더 보여드려요. 이미 있는 업체는 날짜만 바꿔요.</li>`;
+      wrap.appendChild(notes);
+      modalPhotoGrid.appendChild(wrap);
+      ptiFooter();
+      return;
+    }
+
+    // 미리보기
+    const top = document.createElement('div'); top.className = 'pti-src';
+    top.innerHTML = `<span>${escapeHtml(st.src)} · ${st.rows.length}곳 읽음</span>`;
+    const back = document.createElement('button'); back.type = 'button'; back.className = 'pti-link'; back.textContent = '다른 표 올리기';
+    back.addEventListener('click', ()=>{ st.step = 'src'; st.err = ''; renderModalPhotoGrid(null); });
+    top.appendChild(back); wrap.appendChild(top);
+
+    const res = st.res || {};
+    if(res.conflict){
+      const a = res.conflict.title, b = res.conflict.dow;
+      const opts = [a, b].sort((p, q)=> (p.y*12 + p.m) - (q.y*12 + q.m));
+      const box = document.createElement('div'); box.className = 'pti-warn';
+      box.innerHTML = `<b>표 제목은 ${a.m}월인데, 요일은 ${b.y}년 ${b.m}월 달력과 맞아요.</b><span>어느 달 일정인지 골라주세요.</span>`;
+      const ch = document.createElement('div'); ch.className = 'pti-choice';
+      opts.forEach(o=>{
+        const btn = document.createElement('button'); btn.type = 'button'; btn.dataset.ym = o.ym;
+        if(st.ym === o.ym) btn.classList.add('on');
+        btn.innerHTML = `<b>${ptiYmLabel(o.ym)}</b><span>${o === a ? '표 제목대로' : '요일에 맞춰'}</span>`;
+        btn.addEventListener('click', ()=>{ st.ym = o.ym; ptiPrepare(); });
+        ch.appendChild(btn);
+      });
+      box.appendChild(ch); wrap.appendChild(box);
+      if(st.ym && st.rows.some(x=>x.ok && x.when.dow && ptiDowOf(...x.date.split('-').map(Number)) !== x.when.dow)){
+        const w = document.createElement('div'); w.className = 'pti-badnote'; w.textContent = '빨간 요일은 표에 적힌 요일과 달라요.'; wrap.appendChild(w);
+      }
+    } else if(res.need && st.ym){
+      const bad = st.rows.filter(x=>x.ok && x.when.dow && ptiDowOf(...x.date.split('-').map(Number)) !== x.when.dow).length;
+      const mb = document.createElement('div'); mb.className = 'pti-month';
+      mb.innerHTML = `<span>넣을 달</span>`;
+      const prev = document.createElement('button'); prev.type = 'button'; prev.setAttribute('aria-label', '이전 달'); prev.textContent = '‹';
+      const lab = document.createElement('b'); lab.textContent = (()=>{ const [y, m] = st.ym.split('-').map(Number); return `${y}년 ${m}월`; })();
+      const next = document.createElement('button'); next.type = 'button'; next.setAttribute('aria-label', '다음 달'); next.textContent = '›';
+      const shift = (k)=>{ const [y, m] = st.ym.split('-').map(Number); const t = new Date(y, m-1+k, 1); st.ym = `${t.getFullYear()}-${ptiPad(t.getMonth()+1)}`; ptiPrepare(); };
+      prev.addEventListener('click', ()=>shift(-1)); next.addEventListener('click', ()=>shift(1));
+      mb.appendChild(prev); mb.appendChild(lab); mb.appendChild(next);
+      wrap.appendChild(mb);
+      if(bad){ const w = document.createElement('div'); w.className = 'pti-badnote'; w.textContent = `표에 적힌 요일과 달력이 다른 날짜가 ${bad}개 있어요. 달이 맞는지 확인해주세요.`; wrap.appendChild(w); }
+    }
+
+    const okRows = st.rows.filter(x=>x.ok);
+    const skip = st.rows.filter(x=>!x.ok);
+    const pendingMonth = !!(res.conflict && !st.ym);
+    const shown = pendingMonth ? st.rows.filter(x=>x.when && x.when.d) : okRows;
+    const head = document.createElement('div'); head.className = 'pt-sec';
+    head.innerHTML = `일정<span>${shown.length}곳</span>`;
+    if(okRows.length > 1 && !pendingMonth){
+      const all = document.createElement('button'); all.type = 'button'; all.className = 'pti-all';
+      const allOn = okRows.every(x=>x.checked);
+      all.textContent = allOn ? '모두 빼기' : '모두 고르기';
+      all.addEventListener('click', ()=>{ okRows.forEach(x=>{ x.checked = !allOn; x.touched = true; }); renderModalPhotoGrid(null); });
+      head.appendChild(all);
+    }
+    wrap.appendChild(head);
+    if(st.loading){ const l = document.createElement('div'); l.className = 'pti-loading'; l.textContent = '이미 있는 일정과 맞춰보는 중…'; wrap.appendChild(l); }
+    const list = document.createElement('div'); list.className = 'pti-list';
+    if(!shown.length){ const e = document.createElement('div'); e.className = 'pti-empty'; e.textContent = '넣을 수 있는 일정이 없어요.'; list.appendChild(e); }
+    shown.forEach(x=>{
+      const row = document.createElement('label'); row.className = 'pti-row' + ((x.checked && !pendingMonth) ? '' : ' off');
+      const cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = !!x.checked; cb.disabled = pendingMonth;
+      cb.setAttribute('aria-label', `${x.company} 넣기`);
+      cb.addEventListener('change', ()=>{ x.checked = cb.checked; x.touched = true; renderModalPhotoGrid(null); });
+      row.appendChild(cb);
+      let dayTxt = String(x.when.d), dowTxt = x.when.dow || '', dowBad = false;
+      if(x.date){
+        const [y, m, d] = x.date.split('-').map(Number);
+        const real = ptiDowOf(y, m, d);
+        if(st.ym && x.date.slice(0, 7) !== st.ym) dayTxt = `${m}/${d}`;
+        dowBad = !!(x.when.dow && x.when.dow !== real);
+        dowTxt = real;
+      }
+      const dt = document.createElement('div'); dt.className = 'dt' + (dowBad ? ' bad' : '') + (dayTxt.length > 2 ? ' sm' : '');
+      dt.innerHTML = `<b>${escapeHtml(dayTxt)}</b><span>${escapeHtml(dowTxt)}</span>`;
+      if(dowBad) dt.title = `표에는 ${x.when.dow}요일로 적혀 있어요`;
+      row.appendChild(dt);
+      const bd = document.createElement('div'); bd.className = 'bd';
+      let tm = '';
+      if(x.time){ const [hh, mi] = x.time.split(':'); tm = mi === '00' ? `${parseInt(hh, 10)}시` : `${parseInt(hh, 10)}:${mi}`; }
+      const sub = [tm, x.tradeShow ? escapeHtml(x.tradeShow) : '', x.manager ? `담당 ${escapeHtml(x.manager)}` : ''].filter(Boolean);
+      bd.innerHTML = `<b>${escapeHtml(x.company)}</b><span>${sub.join(' · ') || '&nbsp;'}</span>`;
+      row.appendChild(bd);
+      if(!pendingMonth && x.status){
+        const tag = document.createElement('span'); tag.className = 'tag ' + x.status;
+        if(x.status === 'new') tag.textContent = '새로';
+        else if(x.status === 'same') tag.textContent = '이미 있음';
+        else {
+          const od = x.ex.date ? parseInt(x.ex.date.slice(8), 10) : 0, nd = parseInt(x.date.slice(8), 10);
+          tag.textContent = (x.ex.date && x.ex.date !== x.date) ? `${od}일→${nd}일` : '내용 바꿈';
+          tag.title = '이미 있는 일정이에요. 사진·점검 내용은 그대로 두고 날짜·시간·담당만 바꿔요.';
+        }
+        row.appendChild(tag);
+      }
+      list.appendChild(row);
+    });
+    wrap.appendChild(list);
+    if(okRows.some(x=>x.status === 'upd')){ const n = document.createElement('div'); n.className = 'pti-badnote quiet'; n.textContent = '이미 있는 업체는 사진·점검 내용은 그대로 두고 날짜·시간·담당만 바꿔요.'; wrap.appendChild(n); }
+
+    if(skip.length && !pendingMonth){
+      const none = skip.filter(x=>x.when && x.when.none), blank = skip.filter(x=>!x.when || x.when.timeOnly), bad = skip.filter(x=>x.when && (x.when.bad || (x.when.d && !x.date)));
+      const box = document.createElement('div'); box.className = 'pti-skip';
+      const parts = [];
+      if(none.length){
+        const dashOnly = none.every(x=>/^[-–—~_\s]*$/.test(x.when.raw || ''));
+        parts.push(`<b>${dashOnly ? "날짜가 '-'인" : '일정이 정해지지 않은'} ${none.length}곳은 빼요</b><span>${none.map(x=>escapeHtml(x.company) + (dashOnly || /^[-–—~_\s]*$/.test(x.when.raw || '') ? '' : ` (${escapeHtml(x.when.raw)})`)).join(' · ')}</span>`);
+      }
+      if(blank.length) parts.push(`<b>날짜 칸이 빈 ${blank.length}곳은 빼요</b><span>${blank.map(x=>escapeHtml(x.company)).join(' · ')}</span>`);
+      if(bad.length) parts.push(`<b>날짜를 읽지 못한 ${bad.length}곳</b><span>${bad.map(x=>escapeHtml(x.company) + (x.when.raw ? ` (${escapeHtml(x.when.raw.replace(/\n/g, ' '))})` : '')).join(' · ')}</span><span>목록에서 일정 추가로 넣어주세요.</span>`);
+      box.innerHTML = parts.join('');
+      wrap.appendChild(box);
+    }
+    modalPhotoGrid.appendChild(wrap);
+    ptiFooter();
+  }
+  function ptiFooter(){
+    if(!modalMode || modalMode.type !== 'PTI' || !ptiState) return;
+    const save = document.getElementById('modalSaveBtn'), st = ptiState;
+    if(st.step !== 'preview'){ save.style.display = 'none'; return; }
+    save.style.display = '';
+    if(st.res && st.res.conflict && !st.ym){ save.textContent = '달을 먼저 골라주세요'; save.disabled = true; return; }
+    const n = st.rows.filter(x=>x.ok && x.checked).length;
+    save.textContent = n ? `${n}곳 넣기` : '넣을 일정을 골라주세요';
+    save.disabled = !n || st.loading;
+  }
+  async function ptiSave(){
+    const st = ptiState;
+    if(!st || st.step !== 'preview') return null;
+    if(st.res && st.res.conflict && !st.ym){ toast('넣을 달을 먼저 골라주세요'); return null; }
+    const picks = st.rows.filter(x=>x.ok && x.checked);
+    if(!picks.length){ toast('넣을 일정을 골라주세요'); return null; }
+    const byYm = {};
+    picks.forEach(x=>{ const ym = x.date.slice(0, 7); (byYm[ym] = byYm[ym] || []).push(x); });
+    let ok = true, added = 0, changed = 0, mainYm = '', mainN = 0;
+    for(const ym of Object.keys(byYm)){
+      if(byYm[ym].length > mainN){ mainN = byYm[ym].length; mainYm = ym; }
+      const list = await loadPTList(ym);                      // 저장 직전 최신 목록에 합친다
+      const used = new Set();
+      for(const x of byYm[ym]){
+        const key = ptiNormCo(x.company);
+        const ex = list.find(it=>!used.has(it.id) && ptiNormCo(it.company) === key);
+        if(ex){
+          used.add(ex.id);
+          const old = ex.date;
+          ex.date = x.date;
+          if(x.time) ex.time = x.time;
+          if(x.manager) ex.manager = x.manager;
+          if(!ex.trade && x.tradeShow) ex.trade = x.tradeShow;
+          if(old !== x.date){
+            const d = await loadPTDetail(ex.id);
+            if(d){
+              let ch = false;
+              if(!d.inspectDate || d.inspectDate === old){ d.inspectDate = x.date; ch = true; }
+              if(!d.evalDate || d.evalDate === old){ d.evalDate = x.date; ch = true; }
+              if(ch) ok = (await savePTDetail(ex.id, d)) && ok;
+            }
+          }
+          changed++;
+        } else {
+          const it = { id: ptNewId(), company: x.company, trade: x.tradeShow || '', date: x.date, time: x.time || '', manager: x.manager || '', done:false, photoCount:0, resultCount:0 };
+          list.push(it); used.add(it.id); added++;
+        }
+      }
+      ptSortList(list);
+      ok = (await savePTList(ym, list)) && ok;
+    }
+    const msg = [added ? `${added}곳 넣었어요` : '', changed ? `${changed}곳 날짜를 바꿨어요` : ''].filter(Boolean).join(' · ');
+    return { ok, ym: mainYm, msg };
+  }
+  // PC: 순회점검 화면이나 가져오기 창에 파일을 끌어다 놓아도 된다
+  (function(){
+    const isFiles = e=> e.dataTransfer && Array.from(e.dataTransfer.types || []).indexOf('Files') >= 0;
+    const panel = document.getElementById('panel-pt'), box = document.querySelector('#slotModal .modal-box');
+    panel.addEventListener('dragover', e=>{ if(isFiles(e)){ e.preventDefault(); e.dataTransfer.dropEffect = 'copy'; } });
+    panel.addEventListener('drop', e=>{
+      if(!isFiles(e)) return; e.preventDefault();
+      const f = e.dataTransfer.files[0]; if(!f) return;
+      if(!modalMode) openPTImport();
+      if(modalMode && modalMode.type === 'PTI') ptiReadFile(f);
+    });
+    box.addEventListener('dragover', e=>{ if(modalMode && modalMode.type === 'PTI' && isFiles(e)){ e.preventDefault(); e.dataTransfer.dropEffect = 'copy'; box.classList.add('drop'); } });
+    box.addEventListener('dragleave', ()=>box.classList.remove('drop'));
+    box.addEventListener('drop', e=>{
+      box.classList.remove('drop');
+      if(!(modalMode && modalMode.type === 'PTI' && isFiles(e))) return;
+      e.preventDefault(); e.stopPropagation();
+      const f = e.dataTransfer.files[0]; if(f) ptiReadFile(f);
+    });
+  })();
 
   // ---------- 부적합 사항 탭 ----------
   let ncDate = todayStr();
@@ -3819,6 +4519,7 @@ async function ptBuildPptx(JSZip, tplBuf, d){
     if(modalMode && modalMode.type === 'NC'){ renderNCModal(); return; }
     if(modalMode && modalMode.type === 'CT'){ renderCTModal(); return; }
     if(modalMode && modalMode.type === 'PT'){ renderPTModal(); return; }
+    if(modalMode && modalMode.type === 'PTI'){ renderPTImport(); return; }
     if(modalMode && modalMode.type === 'A' && A_FORMS[modalMode.group || 'A'].tagPerPage){
       renderPagedAModal(maxCount);
       return;
@@ -4155,6 +4856,7 @@ async function ptBuildPptx(JSZip, tplBuf, d){
     if(modalMode.type === 'CT'){
       return [ctEdit.company, ctEdit.slots.map(sl=>sl ? [sl.dataUrl.length, sl.caption||''] : null)];
     }
+    if(modalMode.type === 'PTI') return ['PTI'];
     if(modalMode.type === 'PT'){
       const it = ptEdit.item, d = ptEdit.d;
       return [it.company, it.trade, it.date, it.time, it.manager, !!it.done, d.inspectDate, d.evalDate, d.evalType, d.changed, d.reason, d.target,
@@ -4170,6 +4872,8 @@ async function ptBuildPptx(JSZip, tplBuf, d){
     modalHint.style.display = 'none';
     modalCutToggle.style.display = 'none';
     setModalAux(false);
+    const sv = document.getElementById('modalSaveBtn'); sv.style.display = ''; sv.disabled = false; sv.textContent = '저장';
+    ptiState = null;
   }
 
   document.getElementById('modalSaveBtn').addEventListener('click', async ()=>{
@@ -4196,6 +4900,14 @@ async function ptBuildPptx(JSZip, tplBuf, d){
         if(perPage) currentDay[g + 'tags'] = fin.tags;
         ok = await saveASlotsAll(registerDate, g, fin.slots, prevLen);
         if(perPage && ok) ok = await sSet(`day:${registerDate}:${g}tags`, JSON.stringify(fin.tags));
+      } else if(modalMode.type === 'PTI'){
+        const r = await ptiSave();
+        if(r === null) return;
+        closeModal();
+        if(r.ym) ptMonth = r.ym;
+        await refreshPT();
+        toast(r.ok ? (r.msg || '일정을 넣었어요') : '일부를 저장하지 못했어요. 연결을 확인하고 다시 해주세요');
+        return;
       } else if(modalMode.type === 'PT'){
         const wasQuick = !!ptEdit.quick, newId = ptEdit.item.id;
         ok = await ptPersist();
@@ -4270,7 +4982,8 @@ async function ptBuildPptx(JSZip, tplBuf, d){
       renderASlots(); renderBStatus();
       closeModal();
     } finally {
-      btn.disabled = false; btn.textContent = (modalMode && modalMode.quick) ? '추가' : '저장';
+      btn.disabled = false;
+      if(modalMode && modalMode.type === 'PTI') ptiFooter(); else btn.textContent = (modalMode && modalMode.quick) ? '추가' : '저장';
     }
   });
 
@@ -4299,7 +5012,7 @@ async function ptBuildPptx(JSZip, tplBuf, d){
   // ---------- 버전 / 서비스워커 ----------
   // sw.js 의 VERSION 과 같이 올린다. 등록 주소에 버전을 붙여서 새 버전을 올리면
   // 브라우저가 반드시 새 서비스워커를 받아가게 한다.
-  const APP_VERSION = '2026.12.03';
+  const APP_VERSION = '2026.12.04';
   { const v = document.getElementById('appVersionLabel'); if(v) v.textContent = APP_VERSION; }
 
   if('serviceWorker' in navigator){
