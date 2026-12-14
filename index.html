@@ -840,26 +840,73 @@
   // 익명 로그인이 실패해도 반드시 resolve 한다. (예전 코드는 실패 시 promise가
   // 영영 안 끝나서 boot()이 통째로 멈췄고, 그 결과 항목 선택/문구 목록/인쇄가
   // 전부 아무 반응 없이 죽어 보였다.)
+  let authErrCode = '';
+  let authRetryTimer = null, authRetryN = 0, bootDone = false;
+  function authWarnRender(){
+    const el = document.getElementById('authWarning');
+    if(!configReady || authReady){ el.style.display = 'none'; return; }
+    const c = authErrCode || '';
+    let msg;
+    if(/network|timeout|unavailable/i.test(c)) msg = '서버에 연결하지 못했어요. 인터넷(와이파이·사내망)을 확인해주세요. 연결될 때까지 저장이 되지 않아요.';
+    else if(/operation-not-allowed|admin-restricted/i.test(c)) msg = 'Firebase 익명 로그인이 꺼져 있어요. Firebase 콘솔 → Authentication → Sign-in method → 익명(Anonymous)을 "사용 설정"으로 바꿔주세요.';
+    else if(/api-key|referer|requests-from-referer|app-not-authorized|unauthorized-domain/i.test(c)) msg = '이 주소에서는 Firebase 접속이 막혀 있어요. (API 키 제한 또는 승인된 도메인 설정)';
+    else if(/too-many-requests|quota/i.test(c)) msg = '접속 요청이 많아 잠시 막혔어요. 잠시 뒤 자동으로 다시 연결해요.';
+    else msg = '서버 로그인에 실패했어요. 연결될 때까지 저장이 되지 않아요.';
+    el.innerHTML = '';
+    const t = document.createElement('span'); t.textContent = msg + (c ? ` [${c}] ` : ' ');
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = '다시 연결';
+    b.style.cssText = 'margin-left:6px;border:none;border-radius:8px;background:#fff;color:var(--red);font-weight:700;font-size:13.5px;padding:6px 10px;';
+    b.addEventListener('click', ()=>{ b.disabled = true; b.textContent = '연결 중…'; authRetryN = 0; authTry(); });
+    el.appendChild(t); el.appendChild(b);
+    el.style.display = 'block';
+  }
+  function authTry(){
+    if(!configReady || authReady) return;
+    clearTimeout(authRetryTimer);
+    firebase.auth().signInAnonymously().catch(e=>{
+      console.error('anon sign-in failed', e);
+      authErrCode = (e && e.code) || 'auth/unknown';
+      if(bootDone) authWarnRender();
+      // 자동 재시도 (5초 → 최대 60초 간격)
+      authRetryN++;
+      authRetryTimer = setTimeout(authTry, Math.min(60000, 5000 * authRetryN));
+    });
+  }
+  // 늦게라도 로그인되면: 경고를 내리고 화면을 다시 불러온다
+  function authLate(){
+    authWarnRender();
+    if(!bootDone) return;
+    toast('서버에 연결됐어요');
+    if(modalMode) return;                      // 편집 중인 창은 건드리지 않는다
+    try{ refreshRegisterDay(); }catch(e){}
+    try{ refreshNC(); }catch(e){}
+    try{ refreshPT(); }catch(e){}
+  }
+  window.addEventListener('online', ()=>{ if(configReady && !authReady){ authRetryN = 0; authTry(); } });
+  document.addEventListener('visibilitychange', ()=>{ if(!document.hidden && configReady && !authReady){ authRetryN = 0; authTry(); } });
   function ensureAuth(){
     return new Promise((resolve)=>{
       if(!configReady){ resolve(null); return; }
       let settled = false;
       const done = (u)=>{ if(settled) return; settled = true; clearTimeout(timer); resolve(u); };
-      const timer = setTimeout(()=>{ console.error('auth timeout (10s)'); done(null); }, 10000);
+      const timer = setTimeout(()=>{ console.error('auth timeout (10s)'); if(!authErrCode) authErrCode = 'auth/timeout'; done(null); }, 10000);
       try{
         firebase.auth().onAuthStateChanged(
           user=>{
-            if(user){ authReady = true; done(user); }
-            else {
-              firebase.auth().signInAnonymously().catch(e=>{
-                console.error('anon sign-in failed', e);
-                done(null);
-              });
+            if(user){
+              const late = !authReady && settled;
+              authReady = true; authErrCode = ''; clearTimeout(authRetryTimer);
+              done(user);
+              if(late) authLate();
+            } else {
+              authReady = false;
+              authTry();
+              setTimeout(()=>{ if(!authReady && authErrCode) done(null); }, 3000);
             }
           },
-          err=>{ console.error('auth state error', err); done(null); }
+          err=>{ console.error('auth state error', err); authErrCode = (err && err.code) || 'auth/state-error'; done(null); }
         );
-      }catch(e){ console.error('auth init failed', e); done(null); }
+      }catch(e){ console.error('auth init failed', e); authErrCode = 'auth/init-failed'; done(null); }
     });
   }
 
@@ -1189,19 +1236,34 @@ async function ptBuildPptx(JSZip, tplBuf, d){
   let modalPhotos = [];
   let toastTimer = null;
 
+  // 연결이 끊기면 Firebase 는 응답 없이 계속 기다린다. 화면이 "저장 중…"에서 멈추지 않도록 시간 제한을 둔다.
+  let lastSaveErr = '';
+  function withTimeout(p, ms){ return Promise.race([p, new Promise((_, rej)=>setTimeout(()=>rej(Object.assign(new Error('timeout'), { code:'TIMEOUT' })), ms))]); }
   async function sGet(key){
     if(!db) return null;
     try{
-      const snap = await db.ref('appdata/'+key).once('value');
+      const snap = await withTimeout(db.ref('appdata/'+key).once('value'), 20000);
       return snap.exists() ? snap.val().value : null;
     }catch(e){ console.error("rtdb get failed", key, e); return null; }
   }
   async function sSet(key, value){
     if(!db) return null;
     try{
-      await db.ref('appdata/'+key).set({ value, updatedAt: Date.now() });
+      await withTimeout(db.ref('appdata/'+key).set({ value, updatedAt: Date.now() }), 30000);
+      lastSaveErr = '';
       return true;
-    }catch(e){ console.error("rtdb set failed", key, e); return null; }
+    }catch(e){
+      console.error("rtdb set failed", key, e);
+      const c = String((e && (e.code || e.message)) || '');
+      lastSaveErr = /permission/i.test(c) ? 'perm' : (/timeout/i.test(c) ? 'slow' : 'etc');
+      return null;
+    }
+  }
+  function saveFailMsg(){
+    if(!authReady) return '저장하지 못했어요. 서버에 연결되지 않았어요 (위 빨간 안내 확인)';
+    if(lastSaveErr === 'perm') return '저장하지 못했어요. 서버 권한이 없어요 (Firebase 규칙 확인)';
+    if(lastSaveErr === 'slow' || !navigator.onLine) return '저장하지 못했어요. 인터넷 연결이 느리거나 끊겼어요';
+    return '저장하지 못했어요. 다시 시도해주세요';
   }
 
   function toast(msg, ms){
@@ -1561,7 +1623,7 @@ async function ptBuildPptx(JSZip, tplBuf, d){
     settings.company = document.getElementById('settingCompany').value;
     if(settings._pendingLogo){ settings.logo = settings._pendingLogo; delete settings._pendingLogo; }
     const ok = await sSet('settings', JSON.stringify(settings));
-    toast(ok ? '설정 저장 완료' : '저장 실패');
+    toast(ok ? '설정 저장 완료' : saveFailMsg(), ok ? 0 : 4000);
     applySiteNameToHeader();
   });
   document.getElementById('addPhraseBtn').addEventListener('click', ()=>{ phrases.push(''); renderPhraseList(); });
@@ -1569,7 +1631,7 @@ async function ptBuildPptx(JSZip, tplBuf, d){
     const inputs = document.querySelectorAll('#phraseList input');
     phrases = sortPhrases(Array.from(inputs).map(i=>i.value.trim()).filter(v=>v.length>0));
     const ok = await sSet('phrases', JSON.stringify(phrases));
-    toast(ok ? '문구 목록 저장 완료' : '저장 실패');
+    toast(ok ? '문구 목록 저장 완료' : saveFailMsg(), ok ? 0 : 4000);
     renderPhraseList();
   });
 
@@ -1936,7 +1998,7 @@ async function ptBuildPptx(JSZip, tplBuf, d){
     try{
       const ok = await ptPersist();
       if(ok === null) return;
-      if(!ok){ toast('저장하지 못했어요. 연결을 확인해주세요'); return; }
+      if(!ok){ toast(saveFailMsg(), 4000); return; }
       await ptDownload(ptEdit.item, ptEdit.d);
       closeModal(); renderPTList();
     } finally { aux.disabled = false; aux.textContent = 'PPT 받기'; }
@@ -1964,7 +2026,7 @@ async function ptBuildPptx(JSZip, tplBuf, d){
       ok = (await savePTList(ptMonth, ptList)) && ok;
       ptEdit.idx = ptList.indexOf(it);
     }
-    return ok;
+    return !!ok;      // null 은 '입력 확인에서 멈춤' 뜻이라, 저장 실패는 false 로 돌려준다
   }
 
 
@@ -4977,7 +5039,7 @@ async function ptBuildPptx(JSZip, tplBuf, d){
           await maybeUpdateNosaLastDate(registerDate, photosArr);
         }
       }
-      if(!ok){ toast('저장 실패. Firebase 설정을 확인해주세요'); return; }
+      if(!ok){ toast(saveFailMsg(), 4000); return; }
       toast('저장했어요');
       renderASlots(); renderBStatus();
       closeModal();
@@ -4989,9 +5051,8 @@ async function ptBuildPptx(JSZip, tplBuf, d){
 
   (async function boot(){
     try{ await ensureAuth(); }catch(e){ console.error('ensureAuth threw', e); }
-    if(configReady && !authReady){
-      document.getElementById('authWarning').style.display = 'block';
-    }
+    bootDone = true;
+    authWarnRender();
     try{ await loadSettings(); }catch(e){ console.error('loadSettings failed', e); }
     // 어떤 단계가 실패하든 화면은 반드시 기본값으로라도 그려지게 한다.
     if(!settings) settings = Object.assign({}, DEFAULT_SETTINGS);
@@ -5012,7 +5073,7 @@ async function ptBuildPptx(JSZip, tplBuf, d){
   // ---------- 버전 / 서비스워커 ----------
   // sw.js 의 VERSION 과 같이 올린다. 등록 주소에 버전을 붙여서 새 버전을 올리면
   // 브라우저가 반드시 새 서비스워커를 받아가게 한다.
-  const APP_VERSION = '2026.12.04';
+  const APP_VERSION = '2026.12.05';
   { const v = document.getElementById('appVersionLabel'); if(v) v.textContent = APP_VERSION; }
 
   if('serviceWorker' in navigator){
